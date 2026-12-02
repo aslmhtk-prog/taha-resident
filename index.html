@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TAHA RESIDENT | مجتمع مسکونی لوکس طاها رزیدنت — نور، مازندران</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&family=Vazirmatn:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: {
+                            950: '#081712',
+                            900: '#0F2920',
+                            800: '#15382C',
+                            700: '#1D4B3B',
+                        },
+                        champagne: {
+                            300: '#EAD5B0',
+                            400: '#D8B884',
+                            500: '#C5A063',
+                            600: '#9E7D45',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #081712;
+            color: #F4EFE6;
+            font-family: 'Vazirmatn', sans-serif;
+            overflow-x: hidden;
+        }
+        section[id] {
+            scroll-margin-top: 5rem;
+        }
+        .hoarding-ribs {
+            background-image: repeating-linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0.025) 0px,
+                rgba(255, 255, 255, 0.025) 2px,
+                transparent 2px,
+                transparent 26px,
+                rgba(0, 0, 0, 0.25) 26px,
+                rgba(0, 0, 0, 0.25) 28px
+            );
+        }
+        .hairline-border {
+            border-color: rgba(216, 184, 132, 0.22);
+        }
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #EAD5B0 0%, #D8B884 50%, #B38E52 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .arch-frame {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(216, 184, 132, 0.25);
+            background-color: #0F2920;
+        }
+        .arch-frame img {
+            transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .arch-frame:hover img {
+            transform: scale(1.04);
+        }
+        .stat-card {
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.3s ease, transform 0.3s ease;
+        }
+        .stat-card::after {
+            position: absolute;
+            inset-inline-start: 0;
+            bottom: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #D8B884, transparent);
+            content: "";
+            opacity: 0.6;
+        }
+        .stat-card:hover {
+            border-color: rgba(216, 184, 132, 0.6);
+            transform: translateY(-3px);
+        }
+        #canvas-container {
+            cursor: grab;
+        }
+        #canvas-container:active {
+            cursor: grabbing;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #081712;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1D4B3B;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D8B884;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-champagne-400 selection:text-forest-950">
+
+    <!-- هدر ثابت و مینیمال -->
+    <header class="fixed top-0 inset-x-0 z-40 bg-forest-950/90 backdrop-blur-md border-b hairline-border">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-4 group">
+                <svg class="w-9 h-10 text-champagne-400 transition-transform duration-500 group-hover:scale-105" viewBox="0 0 64 72" fill="none">
+                    <path d="M8 14H28V18H20V60H16V18H8V14Z" fill="currentColor"/>
+                    <path d="M26 6L30 10V60H26V6Z" fill="currentColor"/>
+                    <path d="M33 14H45C51.6274 14 57 19.3726 57 26C57 31.4342 53.3879 36.0241 48.435 37.5015L58 60H53.5L44.3 38H37V60H33V14ZM37 18V34H45C49.4183 34 53 30.4183 53 26C53 21.5817 49.4183 18 45 18H37Z" fill="currentColor"/>
+                </svg>
+                <div class="flex flex-col">
+                    <span class="font-display tracking-[0.28em] text-sm md:text-base font-medium text-champagne-300">TAHA RESIDENT</span>
+                    <span class="hidden sm:block text-[10px] tracking-[0.2em] text-champagne-400/70 uppercase">Luxury Coastal Living • Noor</span>
+                </div>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-8 text-xs tracking-wider text-stone-300">
+                <a href="#manifesto" class="hover:text-champagne-400 transition">هویت و سازنده</a>
+                <a href="#architecture-3d" class="hover:text-champagne-400 transition">سازه سه‌بعدی ۳۶۰°</a>
+                <a href="#gallery" class="hover:text-champagne-400 transition">گالری معماری</a>
+                <a href="#residences" class="hover:text-champagne-400 transition">تیپ واحدها و پلان</a>
+                <a href="#technical" class="hover:text-champagne-400 transition">جداول فنی و زمین</a>
+                <a href="#rooftop" class="hover:text-champagne-400 transition">روف‌گاردن و هتلینگ</a>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="باز کردن منو" onclick="toggleMobileMenu()" class="lg:hidden w-10 h-10 border border-champagne-400/40 text-champagne-300 flex items-center justify-center">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </button>
+                <button onclick="openModal()" class="border border-champagne-400/60 text-champagne-300 hover:bg-champagne-400 hover:text-forest-950 px-3 sm:px-5 py-2.5 text-[10px] sm:text-xs tracking-wider transition duration-300">
+                    <span class="sm:hidden">مشاوره</span>
+                    <span class="hidden sm:inline">درخواست مشاوره VIP</span>
+                </button>
+            </div>
+        </div>
+        <nav id="mobile-menu" class="hidden lg:hidden border-t hairline-border bg-forest-950/95 backdrop-blur-md px-6 py-3" aria-label="منوی اصلی موبایل">
+            <div class="max-w-7xl mx-auto grid grid-cols-2 gap-1 text-xs text-stone-300">
+                <a href="#manifesto" class="px-3 py-3 hover:text-champagne-400">هویت و سازنده</a>
+                <a href="#architecture-3d" class="px-3 py-3 hover:text-champagne-400">سازه سه‌بعدی</a>
+                <a href="#gallery" class="px-3 py-3 hover:text-champagne-400">گالری معماری</a>
+                <a href="#residences" class="px-3 py-3 hover:text-champagne-400">تیپ واحدها و پلان</a>
+                <a href="#technical" class="px-3 py-3 hover:text-champagne-400">جداول فنی و زمین</a>
+                <a href="#rooftop" class="px-3 py-3 hover:text-champagne-400">روف‌گاردن و هتلینگ</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- بخش اول: هیرو تصویری و معرفی برند -->
+    <section class="relative isolate min-h-[90vh] overflow-hidden border-b hairline-border bg-forest-950 pt-32 pb-16 flex items-center">
+        <div class="absolute inset-0 -z-10" aria-hidden="true">
+            <img src="images/پـروژه مسکونی طاها1_6.jpg" alt="" fetchpriority="high" class="w-full h-full object-cover object-center">
+            <div class="absolute inset-0 bg-gradient-to-l from-forest-950 via-forest-950/85 to-forest-950/10"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-forest-950/80 via-transparent to-forest-950/30"></div>
+            <div class="absolute inset-0 hoarding-ribs opacity-40"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7 space-y-7 md:space-y-9">
+                <div class="inline-flex items-center gap-3 border border-champagne-400/30 bg-forest-950/55 backdrop-blur-sm px-4 py-2">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="absolute inline-flex h-full w-full animate-ping bg-champagne-400 opacity-40"></span>
+                        <span class="relative inline-flex h-2.5 w-2.5 rotate-45 bg-champagne-400"></span>
+                    </span>
+                    <span class="font-display text-[10px] md:text-[11px] tracking-[0.24em] text-champagne-300 uppercase">Noor County • Mazandaran Province</span>
+                </div>
+
+                <div class="space-y-4">
+                    <p class="text-sm md:text-base tracking-wide text-stone-200">مجتمع مسکونی لوکس در شمال ایران</p>
+                    <h1 class="text-5xl sm:text-6xl xl:text-7xl font-light leading-[1.2] text-white">
+                        طاها
+                        <span class="block mt-1 font-semibold gold-gradient-text">رزیدنت</span>
+                    </h1>
+                    <p class="font-serif italic text-lg md:text-2xl text-champagne-300/90 tracking-wide">
+                        TAHA RESIDENT <span class="text-champagne-400/50">—</span> A Brighter Tomorrow Begins Here
+                    </p>
+                </div>
+
+                <p class="max-w-2xl text-stone-200/90 text-sm md:text-base leading-8 font-light">
+                    تجربه‌ای آرام از زندگی در نور؛ با معماری منحنی آجر و شیشه، تنها <strong class="text-champagne-300 font-medium">۶۰۰ متر تا ساحل خزر</strong> و دسترسی سریع به کمربندی. طراحی و اجرا: <strong class="text-white font-medium">شرکت مهندسی فردید بنای ماندگار</strong>.
+                </p>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 md:gap-3 max-w-4xl">
+                    <div class="stat-card border hairline-border bg-forest-950/55 backdrop-blur-md p-3.5 md:p-4">
+                        <div class="font-display text-lg md:text-2xl font-light text-champagne-300">20,435.84<span class="text-[10px] md:text-xs mr-1">m²</span></div>
+                        <div class="text-[10px] md:text-xs text-stone-300 mt-1.5">زیربنای کل طبق جدول</div>
+                    </div>
+                    <div class="stat-card border hairline-border bg-forest-950/55 backdrop-blur-md p-3.5 md:p-4">
+                        <div class="font-display text-xl md:text-2xl font-light text-champagne-300">102</div>
+                        <div class="text-[10px] md:text-xs text-stone-300 mt-1.5">واحد مسکونی</div>
+                    </div>
+                    <div class="stat-card border hairline-border bg-forest-950/55 backdrop-blur-md p-3.5 md:p-4">
+                        <div class="font-display text-lg md:text-2xl font-light text-champagne-300">2,710.90<span class="text-[10px] md:text-xs mr-1">m²</span></div>
+                        <div class="text-[10px] md:text-xs text-stone-300 mt-1.5">مساحت تجمیعی زمین</div>
+                    </div>
+                    <div class="stat-card border hairline-border bg-forest-950/55 backdrop-blur-md p-3.5 md:p-4">
+                        <div class="font-display text-xl md:text-2xl font-light text-champagne-300">600<span class="text-[10px] md:text-xs mr-1">m</span></div>
+                        <div class="text-[10px] md:text-xs text-stone-300 mt-1.5">تا ساحل خزر</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                    <a href="#architecture-3d" class="group inline-flex items-center gap-3 bg-champagne-400 text-forest-950 hover:bg-champagne-300 px-6 md:px-7 py-3.5 text-xs font-semibold tracking-wider transition">
+                        تماشای ماکت سه‌بعدی
+                        <svg class="w-4 h-4 transition-transform group-hover:-translate-x-1" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M19 12H5M5 12l7 7M5 12l7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                    <a href="#residences" class="border border-white/35 bg-forest-950/35 text-white hover:border-champagne-400 hover:text-champagne-300 px-6 py-3.5 text-xs tracking-wider backdrop-blur-sm transition">
+                        آشنایی با واحدها
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <button type="button" onclick="openLightbox('images/پـروژه مسکونی طاها1_6.jpg', 'نمای روز مجتمع مسکونی طاها رزیدنت — شهرستان نور')" class="absolute bottom-7 left-6 md:left-10 hidden sm:flex items-center gap-3 border border-white/25 bg-forest-950/55 backdrop-blur-md px-4 py-3 text-right transition hover:border-champagne-400 group">
+            <span class="text-right">
+                <span class="block font-display text-[9px] tracking-[0.2em] text-champagne-400 uppercase">Architectural Perspective</span>
+                <span class="block mt-1 text-[11px] text-stone-200">نمای منحنی آجر و شیشه — بزرگ‌نمایی</span>
+            </span>
+            <span class="flex h-8 w-8 items-center justify-center border border-champagne-400/40 text-champagne-300 transition group-hover:bg-champagne-400 group-hover:text-forest-950" aria-hidden="true">+</span>
+        </button>
+    </section>
+
+    <!-- بخش دوم: مانیفست برند و اعتبارنامه سازنده -->
+    <section id="manifesto" class="py-24 border-b hairline-border bg-forest-900/40">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <div class="lg:col-span-5 bg-forest-900 hoarding-ribs border hairline-border p-10 md:p-12 space-y-8">
+                    <div class="flex items-center justify-between border-b hairline-border pb-6">
+                        <svg class="w-12 h-14 text-champagne-400" viewBox="0 0 64 72" fill="none">
+                            <path d="M8 14H28V18H20V60H16V18H8V14Z" fill="currentColor"/>
+                            <path d="M26 6L30 10V60H26V6Z" fill="currentColor"/>
+                            <path d="M33 14H45C51.6274 14 57 19.3726 57 26C57 31.4342 53.3879 36.0241 48.435 37.5015L58 60H53.5L44.3 38H37V60H33V14ZM37 18V34H45C49.4183 34 53 30.4183 53 26C53 21.5817 49.4183 18 45 18H37Z" fill="currentColor"/>
+                        </svg>
+                        <div class="text-left font-display text-xs tracking-[0.25em] text-champagne-400/80 leading-6">
+                            LAND<br>PEOPLE<br>PROGRESS<br>
+                            <span class="text-champagne-300 font-medium">A BRIGHTER TOMORROW</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="text-xs text-champagne-400 tracking-wider">طراحی و اجرا</div>
+                        <h3 class="text-2xl font-medium text-white">شرکت مهندسی فردید بنای ماندگار</h3>
+                        <p class="text-xs text-stone-300 leading-7">
+                            دارنده <strong class="text-champagne-300">گرید یک انبوه‌سازی (مدیریت و اجرا)</strong>؛ متعهد به ساخت بناهایی ماندگار با بالاترین استانداردهای مهندسی و استفاده از برترین متریال‌های روز دنیا.
+                        </p>
+                    </div>
+
+                    <div class="space-y-3 pt-4 border-t hairline-border text-xs text-stone-300">
+                        <div class="flex items-center gap-3">
+                            <span class="w-1.5 h-1.5 bg-champagne-400"></span>
+                            <span>انجمن صنفی کارفرمایی انبوه‌سازان مسکن و ساختمان استان تهران</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="w-1.5 h-1.5 bg-champagne-400"></span>
+                            <span>سازمان نظام مهندسی ساختمان استان تهران</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="w-1.5 h-1.5 bg-champagne-400"></span>
+                            <span>انجمن مفاخر معماری ایران</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="w-1.5 h-1.5 bg-champagne-400"></span>
+                            <span>اتاق بازرگانی، صنایع، معادن و کشاورزی تهران</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 space-y-8">
+                    <div>
+                        <span class="font-display text-xs tracking-[0.25em] text-champagne-400 uppercase">Strategic Location & Investment</span>
+                        <h2 class="text-2xl md:text-3xl font-light text-white mt-2">موقعیت ممتاز ساحلی در ضلع شرقی شهرستان نور</h2>
+                    </div>
+
+                    <p class="text-stone-300 text-sm md:text-base leading-8 font-light">
+                        پروژه مسکونی طاها ۱ در ضلع شرقی شهرستان نور، خیابان شالیزار، کوچه شالیزار دهم قرار دارد. بر اساس جدول تجمیع ۱۰ قطعه، مساحت زمین <strong class="text-champagne-300">۲,۷۱۰.۹۰ متر مربع</strong> است؛ عدد ۲,۷۱۰ متر مربع در معرفی کلی پروژه به‌صورت گرد شده آمده است.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="border hairline-border bg-forest-950/60 p-6 space-y-2">
+                            <div class="font-display text-2xl text-champagne-400">۶۰۰ متر تا دریا</div>
+                            <div class="text-xs text-stone-400">حدود ۳ دقیقه با خودرو طبق معرفی پروژه؛ زمان سفر به مسیر و ترافیک بستگی دارد.</div>
+                        </div>
+                        <div class="border hairline-border bg-forest-950/60 p-6 space-y-2">
+                            <div class="font-display text-2xl text-champagne-400">۲۰۰ متر تا کمربندی</div>
+                            <div class="text-xs text-stone-400">واقع در ضلع شمالی کمربندی نور با دسترسی فوری به محورهای اصلی</div>
+                        </div>
+                    </div>
+
+                    <div class="arch-frame aspect-[16/9] cursor-pointer group" onclick="openLightbox('images/پـروژه مسکونی طاها1_7.jpg', 'فضای سبز محوطه و چشم‌انداز مجتمع مسکونی طاها رزیدنت')">
+                        <img src="images/پـروژه مسکونی طاها1_7.jpg" alt="فضای سبز محوطه طاها رزیدنت" class="w-full h-full object-cover">
+                        <div class="absolute bottom-4 inset-x-5 flex items-center justify-between bg-forest-950/85 backdrop-blur-sm px-4 py-2.5 border hairline-border">
+                            <span class="text-xs text-stone-200">محوطه‌سازی سبز، مسیرهای پیاده‌روی و چشم‌انداز طبیعت بکر مازندران</span>
+                            <span class="text-[11px] text-champagne-400">مشاهده تصویر کامل</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش سوم: سازه معماری سه‌بعدی تعاملی (Three.js) -->
+    <section id="architecture-3d" class="py-24 border-b hairline-border relative">
+        <div class="max-w-7xl mx-auto px-6 space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div>
+                    <span class="font-display text-xs tracking-[0.25em] text-champagne-400 uppercase">Interactive 3D Architectural Maquette</span>
+                    <h2 class="text-2xl md:text-3xl font-light text-white mt-2">ماکت سه‌بعدی ۳۶۰ درجه طاها رزیدنت</h2>
+                    <p class="text-xs text-stone-400 mt-2">با کشیدن ماوس یا لمس صفحه، بالکن‌های منحنی آجری، شیشه‌های سرتاسری، پارکینگ همکف و روف‌گاردن را از تمام زوایا ببینید.</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="setCameraPreset('front')" class="border hairline-border hover:border-champagne-400 px-3.5 py-2 text-xs text-stone-200 transition">نمای روبرو</button>
+                    <button onclick="setCameraPreset('aerial')" class="border hairline-border hover:border-champagne-400 px-3.5 py-2 text-xs text-stone-200 transition">دید هوایی و روف‌گاردن</button>
+                    <button onclick="setCameraPreset('duplex')" class="border hairline-border hover:border-champagne-400 px-3.5 py-2 text-xs text-stone-200 transition">نمای نزدیک ساختمان</button>
+                    <button id="lighting-btn" onclick="toggleLighting()" class="bg-champagne-400 text-forest-950 font-medium px-4 py-2 text-xs transition">
+                        تغییر به نورپردازی شب
+                    </button>
+                </div>
+            </div>
+
+            <div class="relative w-full h-[520px] md:h-[600px] border hairline-border bg-forest-950 overflow-hidden">
+                <div id="canvas-container" class="w-full h-full"></div>
+                
+                <div class="absolute bottom-4 right-4 bg-forest-950/85 backdrop-blur-md border hairline-border px-4 py-2.5 text-[11px] text-stone-300 flex items-center gap-4 pointer-events-none">
+                    <span>چرخش: کشیدن ماوس / لمس</span>
+                    <span class="text-champagne-400">|</span>
+                    <span>بزرگ‌نمایی: اسکرول ماوس</span>
+                </div>
+                <div id="mode-badge" class="absolute top-4 left-4 bg-forest-950/85 backdrop-blur-md border hairline-border px-3.5 py-1.5 font-display text-[10px] tracking-[0.2em] text-champagne-400 uppercase">
+                    DAYLIGHT ARCHITECTURAL VIEW
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش چهارم: گالری تصاویر واقعی پروژه (روز، شب و محوطه) -->
+    <section id="gallery" class="py-24 border-b hairline-border bg-forest-900/30">
+        <div class="max-w-7xl mx-auto px-6 space-y-12">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="font-display text-xs tracking-[0.25em] text-champagne-400 uppercase">Architectural Renders & Perspectives</span>
+                    <h2 class="text-2xl md:text-3xl font-light text-white mt-2">گالری تصاویر و نورپردازی پروژه</h2>
+                </div>
+                <p class="text-xs text-stone-400">برای مشاهده جزئیات کامل و کیفیت اصلی، روی هر تصویر کلیک کنید.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-7 arch-frame aspect-[16/10] cursor-pointer group" onclick="openLightbox('images/پـروژه مسکونی طاها1_83.jpg', 'نورپردازی شبانه نمای منحنی آجر و شیشه — مجتمع طاها رزیدنت')">
+                    <img src="images/پـروژه مسکونی طاها1_83.jpg" alt="نمای شب مجتمع مسکونی طاها رزیدنت" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-transparent to-transparent"></div>
+                    <div class="absolute bottom-5 inset-x-6 flex items-end justify-between">
+                        <div>
+                            <span class="font-display text-[10px] tracking-[0.25em] text-champagne-400 uppercase block">Night Illumination</span>
+                            <span class="text-sm text-white">نورپردازی شبانه نما و بالکن‌های منحنی</span>
+                        </div>
+                        <span class="text-xs text-champagne-300 border hairline-border px-3 py-1 bg-forest-950/80">بزرگ‌نمایی</span>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 flex flex-col gap-6">
+                    <div class="arch-frame aspect-[16/9] cursor-pointer group" onclick="openLightbox('images/پـروژه مسکونی طاها1_8.jpg', 'نمای حجمی بالکن‌های منحنی و تراس‌های سبز')">
+                        <img src="images/پـروژه مسکونی طاها1_8.jpg" alt="نمای زاویه دوم طاها رزیدنت" class="w-full h-full object-cover">
+                        <div class="absolute bottom-3 inset-x-4 bg-forest-950/85 px-3 py-2 border hairline-border flex justify-between items-center">
+                            <span class="text-xs text-stone-200">ریتم منحنی نما و فلاورباکس‌های طبقات</span>
+                            <span class="text-[10px] text-champagne-400">+</span>
+                        </div>
+                    </div>
+
+                    <div class="arch-frame aspect-[16/9] cursor-pointer group" onclick="openLightbox('images/پـروژه مسکونی طاها1_6.jpg', 'نمای کامل ضلع اصلی و ورودی مجتمع مسکونی طاها رزیدنت')">
+                        <img src="images/پـروژه مسکونی طاها1_6.jpg" alt="نمای اصلی پروژه طاها رزیدنت" class="w-full h-full object-cover">
+                        <div class="absolute bottom-3 inset-x-4 bg-forest-950/85 px-3 py-2 border hairline-border flex justify-between items-center">
+                            <span class="text-xs text-stone-200">ترکیب آجر نسوز، شیشه و پروفیل‌های مدرن</span>
+                            <span class="text-[10px] text-champagne-400">+</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش پنجم: تیپ واحدهای مسکونی و پلان‌های معماری -->
+    <section id="residences" class="py-24 border-b hairline-border">
+        <div class="max-w-7xl mx-auto px-6 space-y-12">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div>
+                    <span class="font-display text-xs tracking-[0.25em] text-champagne-400 uppercase">Residences & Architectural Plans</span>
+                    <h2 class="text-2xl md:text-3xl font-light text-white mt-2">تیپ واحدها و طراحی داخلی (۱۰۲ واحد مسکونی)</h2>
+                </div>
+
+                <div class="grid w-full grid-cols-2 sm:inline-flex sm:w-auto border hairline-border bg-forest-900 p-1">
+                    <button id="tab-duplex" onclick="switchUnit('duplex')" class="bg-champagne-400 text-forest-950 px-2 sm:px-5 py-2.5 text-[10px] sm:text-xs font-semibold transition">
+                        واحدهای دوبلکس ۱۵۶ متری (۳۴ واحد)
+                    </button>
+                    <button id="tab-onebed" onclick="switchUnit('onebed')" class="text-stone-300 hover:text-white px-2 sm:px-5 py-2.5 text-[10px] sm:text-xs transition">
+                        واحدهای یک‌خوابه ۷۸ متری (۶۸ واحد)
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="stat-card border hairline-border bg-forest-900/50 p-4">
+                    <div class="text-[11px] text-stone-400">یک‌خوابه</div>
+                    <div class="mt-1 text-sm text-white">۶۸ واحد × ۷۸ مترمربع</div>
+                    <div class="mt-1 font-display text-champagne-300">5,304 m²</div>
+                </div>
+                <div class="stat-card border hairline-border bg-forest-900/50 p-4">
+                    <div class="text-[11px] text-stone-400">دوبلکس دوخوابه</div>
+                    <div class="mt-1 text-sm text-white">۳۴ واحد × ۱۵۶ مترمربع</div>
+                    <div class="mt-1 font-display text-champagne-300">5,304 m²</div>
+                </div>
+                <div class="stat-card border hairline-border bg-forest-900/50 p-4">
+                    <div class="text-[11px] text-stone-400">جمع مساحت واحدها</div>
+                    <div class="mt-1 text-sm text-white">۱۰۲ واحد مسکونی</div>
+                    <div class="mt-1 font-display text-champagne-300">10,608 m²</div>
+                </div>
+            </div>
+
+            <!-- محتوای داینامیک تیپ واحد دوبلکس -->
+            <div id="unit-duplex" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-5 space-y-6 border hairline-border bg-forest-900/50 p-8">
+                    <div class="flex items-center justify-between border-b hairline-border pb-4">
+                        <span class="text-xs text-champagne-400">تیپ واحد دوبلکس</span>
+                        <span class="font-display text-2xl text-white">156 m²</span>
+                    </div>
+                    <h3 class="text-xl font-medium text-white">واحدهای دوبلکس دو خوابه (۳۴ واحد)</h3>
+                    <p class="text-xs md:text-sm text-stone-300 leading-7 font-light">
+                        طراحی‌شده برای حداکثر بهره‌وری فضا و حذف کامل فضای پرت؛ دارای تفکیک هوشمند فضای پذیرایی در طبقه اول دوبلکس و اتاق‌های خواب مستر در طبقه دوم دوبلکس با تراس‌های منحنی اختصاصی.
+                    </p>
+                    <ul class="space-y-2.5 text-xs text-stone-300 pt-2 border-t hairline-border">
+                        <li>• تراس مستقل وسیع با چشم‌انداز دریا و طبیعت نور</li>
+                        <li>• سیستم سرمایش اسپلیت و گرمایش پکیج مجزا</li>
+                        <li>• فضای پذیرایی و اتاق‌خواب‌ها در دو تراز دوبلکس</li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="arch-frame aspect-[4/3] cursor-pointer group" onclick="openLightbox('images/پـروژه مسکونی طاها1_90.jpg', 'طراحی داخلی واحد دوبلکس دو خوابه (نمای پذیرایی و تراس) — طاها رزیدنت')">
+                        <img src="images/پـروژه مسکونی طاها1_90.jpg" alt="فضای داخلی واحد دوبلکس ۱۵۶ متری" class="w-full h-full object-cover">
+                        <div class="absolute bottom-2 inset-x-2 bg-forest-950/90 px-3 py-1.5 text-[11px] text-stone-200 flex justify-between items-center">
+                            <span>نشیمن و دسترسی تراس دوبلکس</span>
+                            <span class="text-champagne-400">+</span>
+                        </div>
+                    </div>
+                    <div class="arch-frame aspect-[4/3] cursor-pointer group" onclick="openLightbox('images/پـروژه مسکونی طاها1_94.jpg', 'طراحی داخلی واحد دوبلکس دو خوابه (راه‌پله و آشپزخانه) — طاها رزیدنت')">
+                        <img src="images/پـروژه مسکونی طاها1_94.jpg" alt="راه‌پله و آشپزخانه واحد دوبلکس" class="w-full h-full object-cover">
+                        <div class="absolute bottom-2 inset-x-2 bg-forest-950/90 px-3 py-1.5 text-[11px] text-stone-200 flex justify-between items-center">
+                            <span>راه‌پله دوبلکس و فضای آشپزخانه</span>
+                            <span class="text-champagne-400">+</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- محتوای داینامیک تیپ واحد یک خوابه -->
+            <div id="unit-onebed" class="hidden grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-5 space-y-6 border hairline-border bg-forest-900/50 p-8">
+                    <div class="flex items-center justify-between border-b hairline-border pb-4">
+                        <span class="text-xs text-champagne-400">تیپ واحد یک‌خوابه</span>
+                        <span class="font-display text-2xl text-white">78 m²</span>
+                    </div>
+                    <h3 class="text-xl font-medium text-white">واحدهای یک خوابه نرمال (۶۸ واحد)</h3>
+                    <p class="text-xs md:text-sm text-stone-300 leading-7 font-light">
+                        تیپ یک‌خوابه ۷۸ متری با نشیمن دلباز، نورگیری سرتاسری، آشپزخانه و تراس مستقل؛ جزئیات تخصیص پارکینگ و انباری در جدول فنی درج شده است.
+                    </p>
+                    <div class="pt-2">
+                        <button onclick="openLightbox('images/پـروژه مسکونی طاها1_64.jpg', 'پلان معماری واحدهای یک‌خوابه ۷۸ متری — طاها رزیدنت')" class="w-full border border-champagne-400/60 text-champagne-300 hover:bg-champagne-400 hover:text-forest-950 py-2.5 text-xs transition">
+                            مشاهده نقشه فنی پلان ۷۸ متری
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="arch-frame aspect-[4/3] cursor-pointer" onclick="openLightbox('images/Gemini_Generated_Image_qthk15qthk15qthk.jpg', 'فضای داخلی واحد یک‌خوابه ۷۸ متری (نمای اول) — طاها رزیدنت')">
+                        <img src="images/Gemini_Generated_Image_qthk15qthk15qthk.jpg" alt="فضای داخلی واحد یک خوابه ۷۸ متری" class="w-full h-full object-cover">
+                        <div class="absolute bottom-2 inset-x-2 bg-forest-950/90 px-2.5 py-1.5 text-[10px] text-stone-200 flex justify-between items-center">
+                            <span>رندر داخلی واحد ۷۸ متری (۱)</span>
+                            <span class="text-champagne-400">+</span>
+                        </div>
+                    </div>
+                    <div class="arch-frame aspect-[4/3] cursor-pointer" onclick="openLightbox('images/پـروژه مسکونی طاها1_98.jpg', 'فضای داخلی واحد یک‌خوابه ۷۸ متری (نمای دوم) — طاها رزیدنت')">
+                        <img src="images/پـروژه مسکونی طاها1_98.jpg" alt="فضای داخلی واحد یک خوابه ۷۸ متری" class="w-full h-full object-cover">
+                        <div class="absolute bottom-2 inset-x-2 bg-forest-950/90 px-2.5 py-1.5 text-[10px] text-stone-200 flex justify-between items-center">
+                            <span>رندر داخلی واحد ۷۸ متری (۲)</span>
+                            <span class="text-champagne-400">+</span>
+                        </div>
+                    </div>
+                    <div class="arch-frame aspect-[4/3] bg-white cursor-pointer sm:col-span-2 lg:col-span-1" onclick="openLightbox('images/پـروژه مسکونی طاها1_64.jpg', 'نقشه پلان واحد یک‌خوابه ۷۸ متری — طاها رزیدنت')">
+                        <img src="images/پـروژه مسکونی طاها1_64.jpg" alt="پلان واحد یک خوابه ۷۸ متری" class="w-full h-full object-contain p-2">
+                        <div class="absolute bottom-2 inset-x-2 bg-forest-950/90 px-2.5 py-1.5 text-[10px] text-champagne-300 flex justify-between items-center">
+                            <span>پلان معماری ۷۸ متری</span>
+                            <span>+</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش ششم: روف‌گاردن و مدیریت هتلینگ -->
+    <section id="rooftop" class="py-24 border-b hairline-border bg-forest-900/40">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-6 space-y-6">
+                <span class="font-display text-xs tracking-[0.25em] text-champagne-400 uppercase">Rooftop Sanctuary & Hoteling</span>
+                <h2 class="text-2xl md:text-3xl font-light text-white">روف‌گاردن مشرف به ساحل نور و سیستم مدیریت هتلینگ</h2>
+                <p class="text-stone-300 text-sm leading-8 font-light">
+                    با توجه به غیربومی بودن بخش عمده ساکنین و حضور دوره‌ای مالکین، کل مجتمع دارای <strong class="text-champagne-300">سیستم بهره‌برداری هتلینگ</strong> در بخش نظافت، امنیت و نگهداری مشاعات است تا واحد شما همواره آماده پذیرایی باشد.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                    <div class="border hairline-border p-4 bg-forest-950/50">
+                        <div class="text-champagne-400 text-sm font-medium mb-1">استخر با سقف متحرک</div>
+                        <div class="text-xs text-stone-400 leading-6">قابل استفاده در تمامی فصول سال با چشم‌انداز مرتفع به ساحل نور</div>
+                    </div>
+                    <div class="border hairline-border p-4 bg-forest-950/50">
+                        <div class="text-champagne-400 text-sm font-medium mb-1">آلاچیق، کافی‌شاپ و فضای سبز</div>
+                        <div class="text-xs text-stone-400 leading-6">مجهز به فلاورباکس، سیستم آبیاری هوشمند، دفع آب و تهویه مطبوع</div>
+                    </div>
+                    <div class="border hairline-border p-4 bg-forest-950/50">
+                        <div class="text-champagne-400 text-sm font-medium mb-1">تأسیسات مستقل هر واحد</div>
+                        <div class="text-xs text-stone-400 leading-6">خنک‌کننده اسپلیت و گرمایش پکیج مجزا برای کنترل مصرف هر مالک</div>
+                    </div>
+                    <div class="border hairline-border p-4 bg-forest-950/50">
+                        <div class="text-champagne-400 text-sm font-medium mb-1">پارکینگ و انباری</div>
+                        <div class="text-xs text-stone-400 leading-6">۹۰ جای پارک و ۹۲ انباری طبق جدول فنی؛ تخصیص واحدی باید جداگانه تأیید شود.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-6">
+                <div class="arch-frame aspect-[16/10] cursor-pointer" onclick="openLightbox('images/پـروژه مسکونی طاها1_86.jpg', 'نمایی از روف‌گاردن و محوطه رفاهی مجتمع طاها رزیدنت')">
+                    <img src="images/پـروژه مسکونی طاها1_86.jpg" alt="روف گاردن پروژه طاها رزیدنت" class="w-full h-full object-cover">
+                    <div class="absolute bottom-4 inset-x-5 bg-forest-950/85 px-4 py-2.5 border hairline-border flex justify-between items-center">
+                        <span class="text-xs text-stone-200">مساحت بام و روف‌گاردن: ۶۷۷.۱۷ متر مربع</span>
+                        <span class="font-display text-[10px] text-champagne-400 tracking-widest">ROOF GARDEN</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش هفتم: جداول دقیق مهندسی و نقشه سایت‌پلان -->
+    <section id="technical" class="py-24 border-b hairline-border">
+        <div class="max-w-7xl mx-auto px-6 space-y-16">
+            <div>
+                <span class="font-display text-xs tracking-[0.25em] text-champagne-400 uppercase">Approved Engineering Schedules</span>
+                <h2 class="text-2xl md:text-3xl font-light text-white mt-2">جداول فنی فضاها و تجمیع پلاک‌های ثبتی</h2>
+                <p class="text-xs text-stone-400 mt-2">ارقام و مساحت‌ها بر اساس جدول و نقشه تجمیع ۱۰ قطعه در بروشور پروژه طاها ۱</p>
+            </div>
+
+            <!-- جدول اول: جدول فضاها -->
+            <div class="space-y-4">
+                <h3 class="text-base font-medium text-champagne-300 flex items-center gap-2">
+                    <span class="w-2 h-2 bg-champagne-400"></span>
+                    جدول ریز فضاها و مساحت طبقات (متر مربع)
+                </h3>
+                <div class="overflow-x-auto border hairline-border">
+                    <table class="w-full min-w-[980px] text-right text-xs border-collapse">
+                        <thead>
+                            <tr class="bg-forest-900 text-champagne-300 border-b hairline-border">
+                                <th class="p-3.5 font-medium">طبقات</th>
+                                <th class="p-3.5 font-medium">مسکونی (متر مربع)</th>
+                                <th class="p-3.5 font-medium">پارکینگ (واحد / متر مربع)</th>
+                                <th class="p-3.5 font-medium">انبار (واحد / متر مربع)</th>
+                                <th class="p-3.5 font-medium">راه‌پله و آسانسور</th>
+                                <th class="p-3.5 font-medium">مشاعات (متر مربع)</th>
+                                <th class="p-3.5 font-medium">تاسیسات (متر مربع)</th>
+                                <th class="p-3.5 font-medium text-champagne-400">جمع کل (متر مربع)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-champagne-400/10 text-stone-300">
+                            <tr class="hover:bg-forest-900/40">
+                                <td class="p-3 font-medium text-white">زیرزمین ۱</td>
+                                <td class="p-3">—</td>
+                                <td class="p-3">۶۵ واحد / ۱,۴۸۱.۵۴</td>
+                                <td class="p-3">۹۲ واحد / ۴۹۲</td>
+                                <td class="p-3">۱۵۳.۴۴</td>
+                                <td class="p-3">۴۲۵.۰۷</td>
+                                <td class="p-3">۱۲۷.۹۵</td>
+                                <td class="p-3 font-display text-champagne-300">2,680.00</td>
+                            </tr>
+                            <tr class="hover:bg-forest-900/40">
+                                <td class="p-3 font-medium text-white">همکف</td>
+                                <td class="p-3">—</td>
+                                <td class="p-3">۲۵ واحد / ۱,۳۶۲.۵۷</td>
+                                <td class="p-3">—</td>
+                                <td class="p-3">۱۵۳.۴۴</td>
+                                <td class="p-3">۳۸۱.۶۲</td>
+                                <td class="p-3">—</td>
+                                <td class="p-3 font-display text-champagne-300">1,897.63</td>
+                            </tr>
+                            <tr class="hover:bg-forest-900/40">
+                                <td class="p-3 font-medium text-white">طبقات ۱ تا ۸ (هر طبقه)</td>
+                                <td class="p-3">۱,۳۲۶.۰۰</td>
+                                <td class="p-3">—</td>
+                                <td class="p-3">—</td>
+                                <td class="p-3">۱۵۳.۴۴</td>
+                                <td class="p-3">۴۱۸.۱۹</td>
+                                <td class="p-3">—</td>
+                                <td class="p-3 font-display text-champagne-300">1,897.63</td>
+                            </tr>
+                            <tr class="hover:bg-forest-900/40">
+                                <td class="p-3 font-medium text-white">بام (روف‌گاردن)</td>
+                                <td class="p-3">—</td>
+                                <td class="p-3">—</td>
+                                <td class="p-3">—</td>
+                                <td class="p-3">۱۵۳.۴۴</td>
+                                <td class="p-3">۴۱۸.۱۹</td>
+                                <td class="p-3">۱۰۵.۵۴</td>
+                                <td class="p-3 font-display text-champagne-300">677.17</td>
+                            </tr>
+                            <tr class="bg-forest-900 font-semibold text-champagne-300 border-t border-champagne-400/40">
+                                <td class="p-3.5">جمع کل مجموعه</td>
+                                <td class="p-3.5 font-display">10,608.00</td>
+                                <td class="p-3.5">۹۰ واحد / ۲,۸۴۴.۱۱</td>
+                                <td class="p-3.5">۹۲ واحد / ۴۹۲</td>
+                                <td class="p-3.5 font-display">1,687.84</td>
+                                <td class="p-3.5 font-display">4,570.40</td>
+                                <td class="p-3.5 font-display">233.49</td>
+                                <td class="p-3.5 font-display text-sm text-champagne-400">20,435.84</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="border border-champagne-400/30 bg-champagne-400/5 p-4 text-xs leading-7 text-stone-300">
+                    <strong class="text-champagne-300">یادداشت دقت ارقام:</strong>
+                    جمع مساحت‌های ریزِ جدول با ارقام درج‌شده، ۲۰,۴۳۵.۸۴ مترمربع است. جدول ۹۰ جای پارک و ۹۲ انباری را نشان می‌دهد؛ چون تعداد واحدها ۱۰۲ است، بروشور به‌تنهایی تخصیص یک پارکینگ و یک انباری برای تک‌تک واحدها را تأیید نمی‌کند.
+                </div>
+            </div>
+
+            <!-- جدول دوم و نقشه تجمیع ۱۰ قطعه زمین -->
+            <div class="space-y-6">
+                <h3 class="text-base font-medium text-champagne-300 flex items-center gap-2">
+                    <span class="w-2 h-2 bg-champagne-400"></span>
+                    سایت‌پلان و جدول تجمیع قطعات زمین (خیابان شالیزار، کوچه شالیزار دهم — مقیاس ۱:۲۵۰)
+                </h3>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-5 arch-frame bg-white cursor-pointer" onclick="openLightbox('images/پـروژه مسکونی طاها1_51.jpg', 'سایت‌پلان و جدول تجمیع قطعات زمین ۲۷۱۰.۹۰ متر مربع — طاها رزیدنت')">
+                        <img src="images/پـروژه مسکونی طاها1_51.jpg" alt="سایت پلان و جدول تجمیع قطعات" class="w-full h-auto object-contain p-2">
+                        <div class="bg-forest-950/90 px-4 py-2.5 text-[11px] text-champagne-300 flex justify-between items-center border-t hairline-border">
+                            <span>نقشه سایت‌پلان و جدول تجمیع (مقیاس ۱:۲۵۰)</span>
+                            <span>بزرگ‌نمایی +</span>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+                            <div class="border hairline-border p-3.5 bg-forest-900/40">
+                                <div class="text-[11px] text-champagne-400">قطعه ۱</div>
+                                <div class="font-display text-base text-white mt-0.5">290.60 m²</div>
+                                <div class="text-[10px] text-stone-500 mt-1 font-display">14042031000106000028</div>
+                            </div>
+                            <div class="border hairline-border p-3.5 bg-forest-900/40">
+                                <div class="text-[11px] text-champagne-400">قطعه ۲</div>
+                                <div class="font-display text-base text-white mt-0.5">272.30 m²</div>
+                                <div class="text-[10px] text-stone-500 mt-1 font-display">14042031000106000027</div>
+                            </div>
+                            <div class="border hairline-border p-3.5 bg-forest-900/40">
+                                <div class="text-[11px] text-champagne-400">قطعه ۳</div>
+                                <div class="font-display text-base text-white mt-0.5">327.00 m²</div>
+                                <div class="text-[10px] text-stone-500 mt-1 font-display">14042031000106000033</div>
+                            </div>
+                            <div class="border hairline-border p-3.5 bg-forest-900/40">
+                                <div class="text-[11px] text-champagne-400">قطعه ۴</div>
+                                <div class="font-display text-base text-white mt-0.5">202.65 m²</div>
+                                <div class="text-[10px] text-stone-500 mt-1 font-display">140370310006008327</div>
+                            </div>
+                            <div class="border hairline-border p-3.5 bg-forest-900/40">
+                                <div class="text-[11px] text-champagne-400">قطعه ۵</div>
+                                <div class="font-display text-base text-white mt-0.5">282.60 m²</div>
+                                <div class="text-[10px] text-stone-500 mt-1 font-display">140370310006008325</div>
+                            </div>
+                            <div class="border hairline-border p-3.5 bg-forest-900/40">
+                                <div class="text-[11px] text-champagne-400">قطعه ۶</div>
+                                <div class="font-display text-base text-white mt-0.5">396.15 m²</div>
+                                <div class="text-[10px] text-stone-500 mt-1 font-display">14042031000106000034</div>
+                            </div>
+                            <div class="border hairline-border p-3.5 bg-forest-900/40">
+                                <div class="text-[11px] text-champagne-400">قطعه ۷</div>
+                                <div class="font-display text-base text-white mt-0.5">321.60 m²</div>
+                                <div class="text-[10px] text-stone-500 mt-1 font-display">14042031000106000035</div>
+                            </div>
+                            <div class="border hairline-border p-3.5 bg-forest-900/40">
+                                <div class="text-[11px] text-champagne-400">قطعه ۸</div>
+                                <div class="font-display text-base text-white mt-0.5">303.00 m²</div>
+                                <div class="text-[10px] text-stone-500 mt-1">پلاک تجمیعی</div>
+                            </div>
+                            <div class="border hairline-border p-3.5 bg-forest-900/40">
+                                <div class="text-[11px] text-champagne-400">قطعه ۹</div>
+                                <div class="font-display text-base text-white mt-0.5">247.00 m²</div>
+                                <div class="text-[10px] text-stone-500 mt-1">پلاک تجمیعی</div>
+                            </div>
+                            <div class="border hairline-border p-3.5 bg-forest-900/40">
+                                <div class="text-[11px] text-champagne-400">قطعه ۱۰</div>
+                                <div class="font-display text-base text-white mt-0.5">68.00 m²</div>
+                                <div class="text-[10px] text-stone-500 mt-1">پلاک تجمیعی</div>
+                            </div>
+                        </div>
+                        <div class="bg-forest-900 border border-champagne-400/50 p-4 flex items-center justify-between">
+                            <span class="text-xs md:text-sm text-champagne-300">مجموع مساحت تجمیع ۱۰ قطعه زمین پروژه طاها ۱</span>
+                            <span class="font-display text-lg md:text-xl font-semibold text-champagne-400">2,710.90 m²</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- فوتر و امضای نامحسوس پرزنت‌کننده -->
+    <footer class="py-16 bg-forest-950 hoarding-ribs">
+        <div class="max-w-7xl mx-auto px-6 space-y-10">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 border-b hairline-border pb-10">
+                <div class="flex items-center gap-4">
+                    <svg class="w-10 h-12 text-champagne-400" viewBox="0 0 64 72" fill="none">
+                        <path d="M8 14H28V18H20V60H16V18H8V14Z" fill="currentColor"/>
+                        <path d="M26 6L30 10V60H26V6Z" fill="currentColor"/>
+                        <path d="M33 14H45C51.6274 14 57 19.3726 57 26C57 31.4342 53.3879 36.0241 48.435 37.5015L58 60H53.5L44.3 38H37V60H33V14ZM37 18V34H45C49.4183 34 53 30.4183 53 26C53 21.5817 49.4183 18 45 18H37Z" fill="currentColor"/>
+                    </svg>
+                    <div>
+                        <div class="font-display tracking-[0.28em] text-base text-champagne-300">TAHA RESIDENT</div>
+                        <div class="text-xs text-stone-400 mt-1">مجتمع مسکونی لوکس طاها رزیدنت — شهرستان نور، استان مازندران</div>
+                    </div>
+                </div>
+
+                <div class="text-xs text-stone-300 space-y-1.5 md:text-left">
+                    <div>طراحی و اجرا: <strong class="text-champagne-300">شرکت مهندسی فردید بنای ماندگار</strong></div>
+                    <div class="font-display text-champagne-400/80 tracking-wider">www.FardidBanaMandegar.ir</div>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-stone-500">
+                <div>© تمامی حقوق مادی و معنوی برای پروژه مسکونی طاها رزیدنت محفوظ است.</div>
+                <div class="font-display tracking-[0.2em] text-champagne-400/50">
+                    PRESENTED BY — علی سوری
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- مودال بزرگ‌نمایی تصاویر (Lightbox) -->
+    <div id="lightbox" class="fixed inset-0 z-50 hidden bg-forest-950/95 backdrop-blur-lg flex items-center justify-center p-4 md:p-10" onclick="closeLightbox()">
+        <div class="max-w-5xl w-full space-y-4" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between border-b hairline-border pb-3">
+                <span id="lightbox-caption" class="text-xs md:text-sm text-champagne-300"></span>
+                <button onclick="closeLightbox()" class="text-stone-400 hover:text-champagne-400 text-xs border hairline-border px-3 py-1">بستن ✕</button>
+            </div>
+            <div class="border hairline-border bg-forest-900 overflow-hidden">
+                <img id="lightbox-img" src="" alt="" class="w-full max-h-[78vh] object-contain mx-auto">
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال درخواست مشاوره VIP -->
+    <div id="vip-modal" class="fixed inset-0 z-50 hidden bg-forest-950/90 backdrop-blur-md flex items-center justify-center p-4" onclick="closeModal()">
+        <div class="max-w-md w-full bg-forest-900 hoarding-ribs border border-champagne-400/50 p-8 space-y-6" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between border-b hairline-border pb-4">
+                <div>
+                    <div class="font-display text-[10px] tracking-[0.25em] text-champagne-400 uppercase">Private Consultation</div>
+                    <h3 class="text-lg font-medium text-white mt-1">درخواست مشاوره اختصاصی طاها رزیدنت</h3>
+                </div>
+                <button onclick="closeModal()" class="text-stone-400 hover:text-white text-sm">✕</button>
+            </div>
+            <form onsubmit="submitForm(event)" class="space-y-4 text-xs">
+                <div>
+                    <label class="block text-stone-300 mb-1.5">نام و نام خانوادگی</label>
+                    <input type="text" required placeholder="مثال: مهندس رضایی" class="w-full bg-forest-950 border hairline-border px-3.5 py-2.5 text-white focus:outline-none focus:border-champagne-400">
+                </div>
+                <div>
+                    <label class="block text-stone-300 mb-1.5">شماره تماس</label>
+                    <input type="tel" required placeholder="0912..." class="w-full bg-forest-950 border hairline-border px-3.5 py-2.5 text-white focus:outline-none focus:border-champagne-400 text-left" dir="ltr">
+                </div>
+                <div>
+                    <label class="block text-stone-300 mb-1.5">تیپ واحد مورد نظر</label>
+                    <select class="w-full bg-forest-950 border hairline-border px-3.5 py-2.5 text-white focus:outline-none focus:border-champagne-400">
+                        <option>واحد دوبلکس دو خوابه (۱۵۶ متر مربع)</option>
+                        <option>واحد یک خوابه نرمال (۷۸ متر مربع)</option>
+                        <option>سرمایه‌گذاری و خرید چند واحدی</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full bg-champagne-400 text-forest-950 font-semibold py-3 hover:bg-champagne-300 transition">
+                    ثبت درخواست و دریافت شرایط فروش
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- اسکریپت تعاملات صفحه و موتور سازه سه‌بعدی Three.js -->
+    <script>
+        function switchUnit(type) {
+            const duplex = document.getElementById('unit-duplex');
+            const onebed = document.getElementById('unit-onebed');
+            const tabDuplex = document.getElementById('tab-duplex');
+            const tabOnebed = document.getElementById('tab-onebed');
+
+            if (type === 'duplex') {
+                duplex.classList.remove('hidden');
+                duplex.classList.add('grid');
+                onebed.classList.add('hidden');
+                onebed.classList.remove('grid');
+                tabDuplex.className = 'bg-champagne-400 text-forest-950 px-5 py-2.5 text-xs font-semibold transition';
+                tabOnebed.className = 'text-stone-300 hover:text-white px-5 py-2.5 text-xs transition';
+            } else {
+                onebed.classList.remove('hidden');
+                onebed.classList.add('grid');
+                duplex.classList.add('hidden');
+                duplex.classList.remove('grid');
+                tabOnebed.className = 'bg-champagne-400 text-forest-950 px-5 py-2.5 text-xs font-semibold transition';
+                tabDuplex.className = 'text-stone-300 hover:text-white px-5 py-2.5 text-xs transition';
+            }
+        }
+
+        function toggleMobileMenu(forceClose) {
+            const menu = document.getElementById('mobile-menu');
+            const button = document.getElementById('mobile-menu-toggle');
+            const shouldOpen = typeof forceClose === 'boolean' ? !forceClose : menu.classList.contains('hidden');
+
+            menu.classList.toggle('hidden', !shouldOpen);
+            button.setAttribute('aria-expanded', String(shouldOpen));
+            button.setAttribute('aria-label', shouldOpen ? 'بستن منو' : 'باز کردن منو');
+        }
+
+        document.querySelectorAll('#mobile-menu a').forEach((link) => {
+            link.addEventListener('click', () => toggleMobileMenu(true));
+        });
+
+        function openLightbox(src, caption) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-caption').textContent = caption;
+            document.getElementById('lightbox').classList.remove('hidden');
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.add('hidden');
+        }
+
+        function openModal() {
+            document.getElementById('vip-modal').classList.remove('hidden');
+        }
+        function closeModal() {
+            document.getElementById('vip-modal').classList.add('hidden');
+        }
+        function submitForm(e) {
+            e.preventDefault();
+            alert('درخواست مشاوره VIP شما برای مجتمع طاها رزیدنت با موفقیت ثبت شد.');
+            closeModal();
+        }
+
+        // ================= موتور سازه سه‌بعدی Three.js =================
+        let scene, camera, renderer, buildingGroup;
+        let isNight = false;
+        let ambientLight, dirLight, hemiLight;
+        let nightLights = [];
+        let balconyLightMeshes = [];
+        let windowMaterials = [];
+        let targetRotationY = 0.55;
+        let targetRotationX = 0.18;
+        let targetZoom = 34;
+        let isDragging = false;
+        let idleRotation = 0;
+        let prevMouseX = 0, prevMouseY = 0;
+
+        function createBrickTexture() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 512;
+            canvas.height = 512;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#b7aa97';
+            ctx.fillRect(0, 0, 512, 512);
+
+            const rows = 12;
+            const cols = 8;
+            const rowH = 512 / rows;
+            const colW = 512 / cols;
+
+            for (let r = 0; r < rows; r++) {
+                const offset = (r % 2) * (colW / 2);
+                for (let c = -1; c <= cols; c++) {
+                    const variation = (r * 17 + c * 29) % 31;
+                    const red = 112 + variation;
+                    ctx.fillStyle = `rgb(${red}, ${Math.floor(red * 0.68)}, ${Math.floor(red * 0.49)})`;
+                    ctx.fillRect(c * colW + offset + 4, r * rowH + 4, colW - 8, rowH - 8);
+                    ctx.fillStyle = 'rgba(255, 236, 205, 0.12)';
+                    ctx.fillRect(c * colW + offset + 5, r * rowH + 5, colW - 10, 3);
+                }
+            }
+            const tex = new THREE.CanvasTexture(canvas);
+            tex.encoding = THREE.sRGBEncoding;
+            tex.wrapS = THREE.RepeatWrapping;
+            tex.wrapT = THREE.RepeatWrapping;
+            tex.repeat.set(3, 1);
+            return tex;
+        }
+
+        function init3D() {
+            const container = document.getElementById('canvas-container');
+            if (!container) return;
+
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0xa9c0c5);
+            scene.fog = new THREE.FogExp2(0xa9c0c5, 0.009);
+
+            camera = new THREE.PerspectiveCamera(38, container.clientWidth / container.clientHeight, 0.1, 250);
+            camera.position.set(0, 15, targetZoom);
+
+            renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.outputEncoding = THREE.sRGBEncoding;
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = 1;
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            container.appendChild(renderer.domElement);
+
+            hemiLight = new THREE.HemisphereLight(0xe4f3ff, 0x485448, 0.82);
+            scene.add(hemiLight);
+
+            ambientLight = new THREE.AmbientLight(0xffffff, 0.18);
+            scene.add(ambientLight);
+
+            dirLight = new THREE.DirectionalLight(0xffe6c2, 1.15);
+            dirLight.position.set(-18, 30, 22);
+            dirLight.castShadow = true;
+            dirLight.shadow.mapSize.set(2048, 2048);
+            dirLight.shadow.camera.left = -34;
+            dirLight.shadow.camera.right = 34;
+            dirLight.shadow.camera.top = 34;
+            dirLight.shadow.camera.bottom = -34;
+            dirLight.shadow.bias = -0.0004;
+            scene.add(dirLight);
+
+            buildingGroup = new THREE.Group();
+            scene.add(buildingGroup);
+
+            const groundGeo = new THREE.BoxGeometry(44, 0.65, 34);
+            const groundMat = new THREE.MeshStandardMaterial({ color: 0x788578, roughness: 0.94 });
+            const ground = new THREE.Mesh(groundGeo, groundMat);
+            ground.position.y = -0.3;
+            ground.receiveShadow = true;
+            buildingGroup.add(ground);
+
+            const brickTex = createBrickTexture();
+            const brickMat = new THREE.MeshStandardMaterial({ map: brickTex, roughness: 0.82, metalness: 0 });
+            const darkFrameMat = new THREE.MeshStandardMaterial({ color: 0x27343a, metalness: 0.55, roughness: 0.38 });
+            const concreteMat = new THREE.MeshStandardMaterial({ color: 0x918d84, roughness: 0.88 });
+            const glassMat = new THREE.MeshStandardMaterial({
+                color: 0x3c5962,
+                emissive: 0x10232a,
+                emissiveIntensity: 0.12,
+                metalness: 0.42,
+                roughness: 0.18
+            });
+            windowMaterials.push(glassMat);
+            const railGlassMat = new THREE.MeshStandardMaterial({
+                color: 0x9bb7b8,
+                transparent: true,
+                opacity: 0.48,
+                metalness: 0.35,
+                roughness: 0.12,
+                side: THREE.DoubleSide
+            });
+            const lampMat = new THREE.MeshBasicMaterial({ color: 0xffd48a, transparent: true, opacity: 0 });
+            const addMesh = (geometry, material, x, y, z, castShadow) => {
+                const mesh = new THREE.Mesh(geometry, material);
+                mesh.position.set(x, y, z);
+                mesh.castShadow = Boolean(castShadow);
+                mesh.receiveShadow = true;
+                buildingGroup.add(mesh);
+                return mesh;
+            };
+
+            const roadMat = new THREE.MeshStandardMaterial({ color: 0x525b59, roughness: 0.96 });
+            addMesh(new THREE.BoxGeometry(44, 0.04, 5), roadMat, 0, 0.035, 14.2, false);
+            const curbMat = new THREE.MeshStandardMaterial({ color: 0xd1c9b7, roughness: 0.9 });
+            addMesh(new THREE.BoxGeometry(44, 0.2, 0.45), curbMat, 0, 0.08, 11.55, false);
+            const lineMat = new THREE.MeshStandardMaterial({ color: 0xe7d8b8, roughness: 0.8 });
+            for (let x = -17; x <= 17; x += 4.3) {
+                addMesh(new THREE.BoxGeometry(0.08, 0.025, 3.4), lineMat, x, 0.04, 8.2, false);
+            }
+
+            const floors = 8;
+            const floorHeight = 1.65;
+            const facadeWidth = 22.5;
+            const facadeDepth = 8.2;
+            const floorStart = 2.7;
+            const bays = 6;
+            const bayRadius = 1.72;
+            const frontZ = facadeDepth / 2;
+
+            // Raised, open parking level with a glazed lobby behind the structural columns.
+            const lobbyGlass = glassMat.clone();
+            lobbyGlass.color.setHex(0x78949a);
+            lobbyGlass.emissive.setHex(0x4a2d15);
+            lobbyGlass.emissiveIntensity = 0.08;
+            windowMaterials.push(lobbyGlass);
+            addMesh(new THREE.BoxGeometry(facadeWidth - 1.2, 1.9, 0.12), lobbyGlass, 0, 1.35, frontZ - 0.08, false);
+            addMesh(new THREE.BoxGeometry(0.12, 1.9, facadeDepth - 0.7), lobbyGlass, -facadeWidth / 2 + 0.08, 1.35, 0, false);
+            addMesh(new THREE.BoxGeometry(0.12, 1.9, facadeDepth - 0.7), lobbyGlass, facadeWidth / 2 - 0.08, 1.35, 0, false);
+            for (let x = -10.4; x <= 10.4; x += 5.2) {
+                for (let z = -3.4; z <= 3.5; z += 6.8) {
+                    addMesh(new THREE.CylinderGeometry(0.2, 0.24, 2.65, 10), concreteMat, x, 1.3, z, true);
+                }
+            }
+            addMesh(new THREE.BoxGeometry(23.4, 0.28, 9.1), concreteMat, 0, 2.58, 0, true);
+            addMesh(new THREE.BoxGeometry(8.2, 0.22, 1.6), darkFrameMat, 0, 2.82, 4.75, false);
+
+            for (let f = 0; f < floors; f++) {
+                const y = floorStart + f * floorHeight;
+                addMesh(new THREE.BoxGeometry(facadeWidth + 0.45, 0.18, facadeDepth + 0.55), concreteMat, 0, y, 0, true);
+
+                const glazing = addMesh(
+                    new THREE.BoxGeometry(facadeWidth - 0.28, floorHeight - 0.27, 0.1),
+                    glassMat,
+                    0,
+                    y + floorHeight / 2,
+                    frontZ - 0.07,
+                    false
+                );
+                glazing.castShadow = false;
+                for (let mullion = 0; mullion <= 12; mullion++) {
+                    const x = -facadeWidth / 2 + 0.2 + mullion * ((facadeWidth - 0.4) / 12);
+                    addMesh(new THREE.BoxGeometry(0.055, floorHeight - 0.23, 0.16), darkFrameMat, x, y + floorHeight / 2, frontZ, false);
+                }
+                for (let x = -facadeWidth / 2; x <= facadeWidth / 2; x += 3.75) {
+                    addMesh(new THREE.BoxGeometry(0.075, 0.045, facadeDepth - 0.55), darkFrameMat, x, y + floorHeight - 0.24, 0, false);
+                }
+
+                for (let b = 0; b < bays; b++) {
+                    const x = -9.45 + b * 3.78;
+                    const waveOffset = Math.sin(b * 1.05 + f * 0.38) * 0.24;
+                    const z = frontZ - 0.15 + waveOffset;
+                    const isBrickBay = (b + f) % 2 === 0;
+                    const balcony = addMesh(
+                        new THREE.CylinderGeometry(bayRadius, bayRadius, 0.16, 32, 1, false, -Math.PI / 2, Math.PI),
+                        concreteMat,
+                        x,
+                        y + 0.06,
+                        z,
+                        true
+                    );
+                    balcony.castShadow = true;
+
+                    if (isBrickBay) {
+                        const brickScreen = new THREE.Mesh(
+                            new THREE.CylinderGeometry(bayRadius - 0.04, bayRadius, 0.72, 32, 1, true, -Math.PI / 2, Math.PI),
+                            brickMat
+                        );
+                        brickScreen.position.set(x, y + 0.49, z);
+                        brickScreen.castShadow = true;
+                        buildingGroup.add(brickScreen);
+                    } else {
+                        const curvedRail = new THREE.Mesh(
+                            new THREE.CylinderGeometry(bayRadius - 0.12, bayRadius - 0.12, 0.92, 32, 1, true, -Math.PI / 2, Math.PI),
+                            railGlassMat
+                        );
+                        curvedRail.position.set(x, y + 0.64, z);
+                        buildingGroup.add(curvedRail);
+                        const railCap = addMesh(
+                            new THREE.CylinderGeometry(bayRadius - 0.1, bayRadius - 0.1, 0.055, 32, 1, false, -Math.PI / 2, Math.PI),
+                            darkFrameMat,
+                            x,
+                            y + 1.12,
+                            z,
+                            false
+                        );
+                        railCap.castShadow = false;
+                    }
+
+                    const strip = new THREE.Mesh(
+                        new THREE.CylinderGeometry(bayRadius - 0.14, bayRadius - 0.14, 0.035, 32, 1, true, -Math.PI / 2, Math.PI),
+                        lampMat
+                    );
+                    strip.position.set(x, y + 0.2, z + 0.02);
+                    buildingGroup.add(strip);
+                    balconyLightMeshes.push(strip.material);
+                }
+            }
+
+            const roofY = floorStart + floors * floorHeight;
+            addMesh(new THREE.BoxGeometry(facadeWidth + 0.8, 0.32, facadeDepth + 0.8), darkFrameMat, 0, roofY, 0, true);
+            addMesh(new THREE.BoxGeometry(8.2, 0.9, 5.4), concreteMat, -6.3, roofY + 0.62, -0.1, true);
+
+            const poolMat = new THREE.MeshStandardMaterial({
+                color: 0x5ca7ad,
+                emissive: 0x123b45,
+                emissiveIntensity: 0.18,
+                metalness: 0.22,
+                roughness: 0.16
+            });
+            windowMaterials.push(poolMat);
+            addMesh(new THREE.BoxGeometry(6.6, 0.18, 3.2), concreteMat, 3.9, roofY + 0.23, 0.3, false);
+            addMesh(new THREE.BoxGeometry(6.1, 0.12, 2.7), poolMat, 3.9, roofY + 0.38, 0.3, false);
+            const pergolaMat = new THREE.MeshStandardMaterial({ color: 0x473d30, roughness: 0.55 });
+            for (let x = -9.2; x <= -3.2; x += 1.4) {
+                addMesh(new THREE.BoxGeometry(0.12, 1.5, 4.3), pergolaMat, x, roofY + 1.02, 0.2, true);
+            }
+            for (let z = -1.9; z <= 2.2; z += 1.35) {
+                addMesh(new THREE.BoxGeometry(6.2, 0.12, 0.12), pergolaMat, -6.2, roofY + 1.72, z, true);
+            }
+
+            const planterMat = new THREE.MeshStandardMaterial({ color: 0x55584a, roughness: 0.9 });
+            const leafMat = new THREE.MeshStandardMaterial({ color: 0x526d49, roughness: 0.88 });
+            const trunkMat = new THREE.MeshStandardMaterial({ color: 0x594638, roughness: 0.95 });
+            const addTree = (x, z, scale) => {
+                addMesh(new THREE.CylinderGeometry(0.13 * scale, 0.2 * scale, 2.1 * scale, 7), trunkMat, x, 1.05 * scale, z, true);
+                const crown = new THREE.Mesh(new THREE.ConeGeometry(1.2 * scale, 2.6 * scale, 8), leafMat);
+                crown.position.set(x, 2.55 * scale, z);
+                crown.castShadow = true;
+                buildingGroup.add(crown);
+            };
+            const addPlanter = (x, z, width) => {
+                addMesh(new THREE.BoxGeometry(width, 0.55, 1.15), planterMat, x, 0.32, z, true);
+                for (let i = 0; i < Math.max(2, Math.floor(width / 1.4)); i++) {
+                    const bush = new THREE.Mesh(new THREE.IcosahedronGeometry(0.62, 1), leafMat);
+                    bush.position.set(x - width / 2 + 0.7 + i * 1.3, 0.86, z);
+                    bush.castShadow = true;
+                    buildingGroup.add(bush);
+                }
+            };
+            [-17, -13.5, 13.5, 17].forEach((x, i) => addTree(x, i % 2 ? 4.5 : -1.8, i % 2 ? 0.9 : 1.12));
+            addPlanter(-7.3, 6.4, 7.2);
+            addPlanter(7.3, 6.4, 7.2);
+
+            const carBodyMat = new THREE.MeshStandardMaterial({ color: 0xc8c2b4, metalness: 0.45, roughness: 0.32 });
+            const tireMat = new THREE.MeshStandardMaterial({ color: 0x202426, roughness: 0.92 });
+            [-7.3, -1.8, 3.8, 8].forEach((x, index) => {
+                const body = addMesh(new THREE.BoxGeometry(2.25, 0.62, 1.08), index % 2 ? darkFrameMat : carBodyMat, x, 0.58, 7.8, true);
+                body.castShadow = true;
+                addMesh(new THREE.BoxGeometry(1.22, 0.48, 0.92), glassMat, x, 1.08, 7.8, false);
+                [-0.68, 0.68].forEach(dx => {
+                    [-0.48, 0.48].forEach(dz => {
+                        const wheel = addMesh(new THREE.CylinderGeometry(0.23, 0.23, 0.13, 12), tireMat, x + dx, 0.42, 7.8 + dz, true);
+                        wheel.rotation.x = Math.PI / 2;
+                    });
+                });
+            });
+
+            [-9, 0, 9].forEach(x => {
+                const pLight = new THREE.PointLight(0xffc879, 0, 13, 2);
+                pLight.position.set(x, 2.5, 7.4);
+                buildingGroup.add(pLight);
+                nightLights.push(pLight);
+            });
+
+            container.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                prevMouseX = e.clientX;
+                prevMouseY = e.clientY;
+            });
+            window.addEventListener('mouseup', () => isDragging = false);
+            window.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                targetRotationY += (e.clientX - prevMouseX) * 0.008;
+                targetRotationX = Math.max(0.05, Math.min(0.75, targetRotationX + (e.clientY - prevMouseY) * 0.005));
+                prevMouseX = e.clientX;
+                prevMouseY = e.clientY;
+            });
+
+            container.addEventListener('touchstart', (e) => {
+                isDragging = true;
+                prevMouseX = e.touches[0].clientX;
+                prevMouseY = e.touches[0].clientY;
+            });
+            window.addEventListener('touchend', () => isDragging = false);
+            window.addEventListener('touchmove', (e) => {
+                if (!isDragging) return;
+                targetRotationY += (e.touches[0].clientX - prevMouseX) * 0.008;
+                targetRotationX = Math.max(0.05, Math.min(0.75, targetRotationX + (e.touches[0].clientY - prevMouseY) * 0.005));
+                prevMouseX = e.touches[0].clientX;
+                prevMouseY = e.touches[0].clientY;
+            });
+
+            container.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                targetZoom = Math.max(18, Math.min(48, targetZoom + e.deltaY * 0.02));
+            }, { passive: false });
+
+            window.addEventListener('resize', () => {
+                if (!container) return;
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            });
+
+            animate3D();
+        }
+
+        function setCameraPreset(preset) {
+            if (preset === 'front') {
+                targetRotationY = 0.25;
+                targetRotationX = 0.14;
+                targetZoom = 32;
+            } else if (preset === 'aerial') {
+                targetRotationY = 0.7;
+                targetRotationX = 0.58;
+                targetZoom = 30;
+            } else if (preset === 'duplex') {
+                targetRotationY = -0.45;
+                targetRotationX = 0.2;
+                targetZoom = 23;
+            }
+        }
+
+        function toggleLighting() {
+            isNight = !isNight;
+            const btn = document.getElementById('lighting-btn');
+            const badge = document.getElementById('mode-badge');
+
+            if (isNight) {
+                scene.background = new THREE.Color(0x071324);
+                scene.fog.color = new THREE.Color(0x071324);
+                dirLight.intensity = 0.18;
+                dirLight.color = new THREE.Color(0x7aa2f7);
+                hemiLight.intensity = 0.22;
+                nightLights.forEach(l => l.intensity = 1.6);
+                balconyLightMeshes.forEach(m => m.opacity = 0.9);
+                windowMaterials.forEach(m => m.emissiveIntensity = 0.55);
+                btn.textContent = 'بازگشت به نور روز';
+                badge.textContent = 'TWILIGHT & NIGHT ILLUMINATION';
+            } else {
+                scene.background = new THREE.Color(0xa9c0c5);
+                scene.fog.color = new THREE.Color(0xa9c0c5);
+                dirLight.intensity = 1.15;
+                dirLight.color = new THREE.Color(0xffe6c2);
+                hemiLight.intensity = 0.82;
+                nightLights.forEach(l => l.intensity = 0);
+                balconyLightMeshes.forEach(m => m.opacity = 0.0);
+                windowMaterials.forEach(m => m.emissiveIntensity = 0.12);
+                btn.textContent = 'تغییر به نورپردازی شب';
+                badge.textContent = 'DAYLIGHT ARCHITECTURAL VIEW';
+            }
+        }
+
+        function animate3D() {
+            requestAnimationFrame(animate3D);
+            if (!isDragging) idleRotation += 0.004;
+            const gentleIdleAngle = isDragging ? 0 : Math.sin(idleRotation) * 0.025;
+            buildingGroup.rotation.y += (targetRotationY + gentleIdleAngle - buildingGroup.rotation.y) * 0.06;
+            camera.position.y += (targetRotationX * 26 + 5 - camera.position.y) * 0.06;
+            camera.position.z += (targetZoom - camera.position.z) * 0.06;
+            camera.lookAt(0, 8, 0);
+            renderer.render(scene, camera);
+        }
+
+        window.addEventListener('DOMContentLoaded', init3D);
+    </script>
+</body>
+</html>
